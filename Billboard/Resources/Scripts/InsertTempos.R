@@ -23,7 +23,7 @@ time |> ungroup() |> index2( , 1) -> time
 
 
 
-getTempo <- function(beat, stamp) {
+getTempo <- function(beat, stamp, digits= 0) {
   if (sum(!is.na(stamp)) < 2) return(NA)
   beat <- beat[1:max(which(!is.na(stamp)))]
   
@@ -33,10 +33,12 @@ getTempo <- function(beat, stamp) {
   
   mps <- diff(beatrange) / diff(timerange)
   
-  bpm <- round((mps * 4) * 60)
+  bpm <- round((mps * 4) * 60, digits)
   bpm
 }
 
+
+### using formal segments
 
 time |> group_by(Filename) |> within(FormSegment <- cumsum(grepl('\\*>', Token)), dataTypes = 'DdI')  -> time
 
@@ -48,7 +50,7 @@ time |> group_by(Filename, FormSegment) |>
   mutate(Accept = sum(!is.na(Stamp)) >= 2 && (length(unique(Bar)) >= 8 | (max(Stamp, na.rm = TRUE) - min(Stamp, na.rm = TRUE)) >  10)) |>
   ungroup()|> 
   group_by(Filename) |> 
-  within(FormSegment2 <- cumsum(changes(ifelse(FormSegment == 0, 1, FormSegment)) & Accept)) |> ungroup() -> time
+  within(FormSegment2 <- cumsum(changes(pmin(ifelse(FormSegment == 0, 1, FormSegment), max(FormSegment) - 1)) & Accept)) |> ungroup() -> time
 
 
 
@@ -59,5 +61,62 @@ time |> group_by(Filename, FormSegment2) |> summarize(Tempo = getTempo(Beat, Sta
 
 time |> group_by(Filename, FormSegment2) |> mutate(Tempo = getTempo(Beat, Stamp)) -> bpmfiles
 
-writeHumdrum(bpmfiles, prefix = 'bpms_')
+### Rolling windows
 
+tempoWindows <- function(beat, stamp, n = 5, expand = FALSE) {
+  stampi <- which(!is.na(stamp))
+  
+  sapply(1:(length(stampi) - n), \(i) {
+    ran <- stampi[i]:stampi[i + n - 1]
+    getTempo(beat[ran], stamp[ran], digits = 10)
+    
+  }) -> bpms
+  if (expand) {
+    bpms <- rep(bpms, diff(stampi) |> head(n = 1 - n))
+    bpms <- c(bpms, rep(NA, length(beat) - length(bpms)))
+    
+    if (length(bpms) != length(beat)) browser()
+  }
+  bpms
+  
+}
+
+time |> group_by(Filename) |> with(Tempo = tempoWindows(Beat, Stamp, expand=F),drop=F) -> bpms
+
+time |> group_by(Filename) |> mutate(Tempo = tempoWindows(Beat, Stamp, expand = TRUE)) -> bpmfiles
+
+# simplify bpms
+bpmfiles |> mutate(Tempo2 = {
+  form <- FormSegment2
+  ## first, split up segments that are too unstable
+  sds <- tapply(Tempo, form, \(x) diff(range(x)))
+  bad <- sds > 2
+  shift <- .5
+  while(any(bad) & shift <=.975) {
+    form <- ifelse(form %in% as.numeric(names(bad)[which(!bad)]), 
+                       tapply(Tempo, form, 
+                              FUN = \(x) {
+                                seq_along(x) == (1 + which.max(diff(x))) | seq_along(x) == 1
+                                }) |> unlist(), 
+                       changes(form))
+    form <- cumsum(form)
+    sds <- tapply(Tempo, form, \(x) diff(range(x)))
+    bad <- sds > 2
+    shift <- shift + (1 - shift) / 2
+    
+    
+    
+  }
+  
+  bpms <- tapply(Tempo, form, mean)
+  
+  # combined similar groups
+  
+  form <- cumsum(!seq_along(bpms) %in% (1 + which(abs(diff(bpms)) < 1)))[match(form, seq_along(bpms))]
+  bpms <- tapply(Tempo, form, mean)
+  
+  round(bpms)[form]
+}) -> bpmfiles
+
+
+writeHumdrum(bpmfiles |> select(Tempo2), prefix = 'bpms_')
