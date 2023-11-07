@@ -24,9 +24,11 @@ time |> ungroup() |> index2( , 1) -> time
 
 
 getTempo <- function(beat, stamp) {
+  if (sum(!is.na(stamp)) < 2) return(NA)
+  beat <- beat[1:max(which(!is.na(stamp)))]
+  
   beatrange <- range(beat, na.rm = TRUE)
   timerange <- range(stamp, na.rm = TRUE)
-  
   if (diff(timerange) == 0 | diff(beatrange) == 0) return(NA)
   
   mps <- diff(beatrange) / diff(timerange)
