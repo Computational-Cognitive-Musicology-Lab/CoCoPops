@@ -6,7 +6,7 @@ This directory contains the *Billboard* subset of the **Coordinated Corpus of Po
 This Billboard subset includes harmonic and melodic transcriptions of popular songs which charted on Billboard Hot 100 list between 1959 and 1991.
 This dataset is based off an existing dataset of 739 harmonic annotations created at McGill University in the period 2010-2012: the [McGill Billboard Project]("https://ddmal.music.mcgill.ca/research/The_McGill_Billboard_Project_(Chord_Analysis_Dataset)/").
 We have (as of now) added melodic transcriptions to 214 of these transcriptions and human arousal/valence ratings to 100.
-We've also made a number of other edits, fixes, and modifications ot the McGill data.
+We've also made a number of other edits, fixes, and modifications to the McGill data.
 The dataset is encoded in a [humdrum format](humdrum.org).
 
 This project started at Ohio State, led by Hubert Gauvin, Claire Arthur, and Nat Condit-Schultz, with the help of Gary Yim and Dana Devlieger.
@@ -32,7 +32,7 @@ In the `Billboard_Sample.tsv` file, songs which are sampled more than once have 
 
 This directory contains two subdirectories:
 
-+ The `Data` directory contains the humdrum data for the CoCoPops Billboard subset.
++ The `Data` directory contains the humdrum data for the CoCoPops *Billboard* subset.
 + The `Resources` directory contains various other (potentially) useful information related to the creation of the dataset, including raw Sibelius, Musescore, and XML files. (Note, the original raw transcription files are not maintained and likely contain some errors).
 
 # Data 
@@ -41,9 +41,10 @@ The dataset includes transcriptions/annotations of 739 unique songs, each in its
 
 Currently, 214 files contain complete melodic *and* harmonic transcriptions (and additional metadata).
 These files have the file extension `.hum`.
-A 100-file subset of these will soon include real-time human-participant valence and arousal data, as well as rolling RMS signal level.
+A 100-file subset includes real-time human-participant valence and arousal data, as well as rolling RMS signal level.
 These files have the extension `.varms.hum`.
-The remaining 525 files contain "only" the harmonic transcription data. These are essentially the original McGill Billboard files converted to humdrum format, with some corrections added as necessary.
+The remaining 525 files contain "only" the harmonic transcription data. 
+These are essentially the original McGill Billboard files converted to humdrum format, with some corrections added as necessary.
 These files (without melodic transcriptions) have the extension `harm`.
 
 All the files share the same humdrum-structure, with differing columns of data depending on what is included.
@@ -71,8 +72,8 @@ The `.varms.hum` files also contain spines `**valence`, `**arousal`, and `**rms`
 
 | *Files*      | `**harm` | `**harte` | `**kern` | `**silbe` | `**rhyme` | `**timestamp` | `**phrase` | `**leadinstrument` | `**valence` | `**arousal` | `**rms`  |
 |:-------------|----------|-----------|----------|-----------|-----------|---------------|------------|--------------------|-------------|-------------|----------|
-| `.harm`      | &#x2713; | &#x2713;  |          |           |           | &#x2713;      | &#x2713;   |                    |             |             |          |
-| `.hum`       | &#x2713; | &#x2713;  | &#x2713; | &#x2713;  | &#x2713;  | &#x2713;      | &#x2713;   |                    |             |             |          |
+| `.harm`      | &#x2713; | &#x2713;  |          |           |           | &#x2713;      | &#x2713;   | &#x2713;           |             |             |          |
+| `.hum`       | &#x2713; | &#x2713;  | &#x2713; | &#x2713;  | &#x2713;  | &#x2713;      | &#x2713;   | &#x2713;           |             |             |          |
 | `.varms.hum` | &#x2713; | &#x2713;  | &#x2713; | &#x2713;  | &#x2713;  | &#x2713;      | &#x2713;   | &#x2713;           | &#x2713;    | &#x2713;    | &#x2713; |
 
 The content of each spine is described below.
@@ -125,16 +126,38 @@ This notation refers to the German term [Haupstimme](https://en.wikipedia.org/wi
 `*]stimme` can be used to indicate the end of the previous stimme indication---traditionally marked &#119208; in scores.
 These tandem interpretations may dynamically jump between spines on a measure-by-measure basis, sometimes even changing within a vocal phrase.
 
-### Harm
+### Harmony
 
-Harmony information is encoded in two seprate spines: `**harm` and `**harte`.
-
-The `**harm` interpretation is humdrum's standard representation of harmonic Roman numerals ("functional harmony").
-Note that these were *not* manually added via expert annotation, but rather **created by conversion** from an interpreted version of the **harte. (See below for additional details.)
+Harmony information is encoded in two separate spines: `**harm` and `**harte`.
+The harmonic rhythm is encoded as humdrum-standard `**recip` rhythm tokens attached to the `**harm` tokens.
 
 The `**harte` interpretation is a newer humdrum implementation of Harte's common chord syntax, which the original McGill encodings are also based on. (See the [Star Wars Thematic Corpus](https://github.com/Computational-Cognitive-Musicology-Lab/Star-Wars-Thematic-Corpus) repo for full details on the encoding.)
 
-The harmonic rhythm is encoded as humdrum-standard `**recip` rhythm tokens attached to the `**harm` tokens.
+The `**harm` interpretation is humdrum's standard representation of harmonic Roman numerals ("functional harmony").
+These were *not* manually added via expert annotation, but rather **created by conversion** from an interpreted version of the harte indication. (See below for additional details.)
+
+*Note*: Our `**harm` notation differs slightly from the humdrum standard, in a way which (we believe) reflects standard practices.
+In the official `**harm` [specification](https://www.humdrum.org/rep/harm/index.html), the root of each chord is indicated relative to the prevailing key.
+Thus, an Eb major chord is `-III` in the key of C major but `III` in the key of C minor.
+We instead specify the roots of each chord absolutely relative to the major scale, regardless of the key.
+Thus, if the root of the key is C, a major chord built on Eb is always written `-III`, regardless of whether the key is C major or C minor.
+The table below elucidates the differences between our `**harm` annotations and the `**harm` standard:
+
+|Key       |Chord    |Standard **harm |CoCoPops **harm |
+|:---------|--------:|---------------:|---------------:|
+|*G major* |B♯ major |`#III`          |`#III`          |
+|          |B major  |`III`           |`III`           |
+|          |B♭ major |`-III`          |`-III`          |
+|          |B𝄫 major |`--III`         |`--III`         |
+|*G minor* |B♯ major |`##III`         |`#III`          |
+|          |B major  |`#III`          |`III`           |
+|          |B♭ major |`III`           |`-III`          |
+|          |B𝄫 major |`-III`          |`--III`         |
+
+This approach is easier to parse and analyze, because each chord can be understood without having to reference the key interpretation.
+It also means that the sometimes-subjective determinination of mode ("is it major or minor here?") has less influence on the content of the data.
+
+
 
 #### Differences between harm and harte
 
@@ -176,7 +199,10 @@ The `**leadinstrument` spine is also copied directly from the original transcrip
 
 ### Timestamp
 
-The `**timestamp` simply copies the timestamps from the original files, rounded to the nearest one-hundredth of a second.
+The `**timestamp` simply copies the timestamps from the original McGill "Mirex" files, rounded to the nearest one-hundredth of a second.
+This means there is a timestamp associated with nearly every chord.
+The only exception is a few songs (~14) which have been retranscribed because McGill originally transcribed the wrong recording.
+We have timestamps in those files as well, but not for every chord.
 
 ### Formal Sections
 
