@@ -1,3 +1,16 @@
+# 0.9.2.0 (2024-03-05)
+
+## Changes
+
+In the Rolling Stone dataset, we updated the existing [roman numerals](https://en.wikipedia.org/wiki/Roman_numeral_analysis) tokens into proper [`**harm`](https://www.humdrum.org/rep/harm/index.html) (for example, changing from `V65` to `V7b`).
+We also generated `**harte` spines, which were absent until now, to go along with these `**harm` spines.
+
+----
+
+Finally, we've inserted tempo estimates into the beginning of each Rolling Stone file.
+These tempos were estimated by tapping along to the music.
+
+
 # 0.9.1.0 (2024-02-09)
 
 ## Changes
