@@ -1,16 +1,16 @@
-library(humdrumR)
+library(humdrumR) # using humdrumR 0.7.0.4
 setwd('~/Bridge/Research/Data/CoCoPops/Billboard/')
 
-readHumdrum('Data/[^s].hum') -> bb
+readHumdrum('Data/^[^b].*hum') -> bb
 
 fermata <- function(x) if (any(grepl(';', x))) rep(NA_character_, length(x)) else x
 
 bb[[,c('**kern', '**timestamp', '**harmony')]] -> bb
 
-bb |> group_by(File, Record) |> mutate(Token2 = if (any(grepl(';', Token))) NA_character_ else Token) |> ungroup()  -> bb
+bb |> group_by(File, Record) |> mutate(Token2 = fermata(Token)) |> ungroup()  -> bb
 
 bb |> 
-  timeline(Exclusive = ifelse(Exclusive == 'harmony', 'harm', Exclusive)) |> 
+  timeline() |> 
   mutate(Timeline = ifelse(grepl('[qQ;]', Token2), NA, Timeline)) -> bb # make gracenotes NA
 
 
@@ -37,6 +37,29 @@ getTempo <- function(beat, stamp, digits= 0) {
   bpm
 }
 
+getTempos <- function(beat, stamp, digits = 0) {
+  # this function gets one tempo PER timestamp
+  
+  i <- !is.na(stamp) & !is.na(beat)
+  
+  beat_diff <- tail(beat[i], -1) - head(beat[i], -1)
+  stamp_diff <- tail(stamp[i], -1) - head(stamp[i], -1)
+  
+  mps <- beat_diff / stamp_diff # measures per second
+  
+  bpm <- c(round((mps * 4) * 60, digits),
+           NA) #padding
+  
+  output <- rep(NA_real_, length(beat))
+  
+  output[i] <- bpm
+  
+  output
+  
+  
+}
+
+time |> group_by(Filename) |> mutate(Tempo = getTempos(Beat, Stamp)) |> ungroup() -> time
 
 ### using formal segments
 
