@@ -1,7 +1,8 @@
 
-# list(name = , attributes = c(), children = NULL)
+# RPP file as nested list ----
 
 rpp2lines <- function(name, rpp) {
+  # render the nested list as lines
   if (!length(rpp)) return(c(paste0('<', name), '>'))
   
   lines <- if (length(rpp$attributes)) paste0(name, ' ', paste(rpp$attributes, collapse = ' ')) else name
@@ -29,16 +30,11 @@ write.rpp <- function(rpp, file = NULL) {
 }
 
 
-makeRPP <- function(timestamps) {
-  tempos <- '    PT 0.000000000000 120.0000000000 1 262148 0 1'
-  # PT 0.000000000000 120.0000000000 1 262148 0 1
-  # PT 1.000000000000 120.0000000000 1 262149 0 5
-  
-  
-  markers <- paste0('  MARKER 1 ', timestamps, seq_along(timestamps), '0 0 1 B {4F518F8E-E277-D6C8-4D6F-5306DBCA5494}')
-}
 
-REAPER_PROJECT <- list(attributes = c(.1, "6.25/linux-x86_64", 1707601275),
+## Create an empty RPP project ----
+
+rpp <- function() {
+  list(attributes = c(.1, "6.25/linux-x86_64", 1707601275),
                        children = list(
                          'RIPPLE' = list(attributes=c(0)),
                          'GROUPOVERRIDE' = list(attributes=c(0, 0, 0)),
@@ -52,7 +48,7 @@ REAPER_PROJECT <- list(attributes = c(.1, "6.25/linux-x86_64", 1707601275),
                          'PROJOFFS' = list(attributes=c(0, 0, 0)),
                          'MAXPROJLEN' = list(attributes=c(0, 600)),
                          'GRID' = list(attributes=c(3199, 8, 1, 8, 1, 0, 0, 0)),
-                         'TIMEMODE' = list(attributes=c(1, 5, -1, 30, 0, 0, -1)),
+                         'TIMEMODE' = list(attributes=c(1, 5, 3, 30, 0, 0, 0)),
                          'VIDEO_CONFIG' = list(attributes=c(0, 0, 256)),
                          'PANMODE' = list(attributes=c(3)),
                          'CURSOR' = list(attributes=c(6)),
@@ -123,7 +119,73 @@ REAPER_PROJECT <- list(attributes = c(.1, "6.25/linux-x86_64", 1707601275),
                            'DEFSHAPE' = list(attributes=c(1, -1, -1)),
                            'PT' = list(attributes = c(0, 120, 1, 262148, 0, 1)))),
                          'PROJBAY' = list()))
+}
 
+## Create a track, given a source ----
+
+track <- function(src) {
+  list(children = list(
+    Name = list(attributes = c(gsub('\\..*$', '', src))),
+    PEAKCOL = list(attributes = 16576),
+    BEAT = list(attributes = c(-1)),
+    AUTOMODE = list(attributes = c(0)),
+    VOLPAN = list(attributes = c(1, 0, -1, -1, 1)),
+    MUTESOLO = list(attributes = c(0, 0, 0)),
+    IPHASE = list(attributes = c(0)),
+    PLAYOFFS = list(attributes = c(0, 1)),
+    ISBUS = list(attributes = c(0, 0)),
+    BUSCOMP = list(attributes = c(0, 0, 0, 0, 0)),
+    SHOWINMIX = list(attributes = c(1, 0.6667, 0.5, 1, 0.5, -1, -1, -1)),
+    FREEMODE = list(attributes = c(0)),
+    SEL = list(attributes = c(1)),
+    REC = list(attributes = c(0, 0, 1, 0, 0, 0, 0)),
+    VU = list(attributes = c(2)),
+    TRACKHEIGHT = list(attributes = c(0, 0, 0, 0, 0, 0)),
+    INQ = list(attributes = c(0, 0, 0, 0.5, 100, 0, 0, 100)),
+    NCHAN = list(attributes = c(2)),
+    FX = list(attributes = c(1)),
+    # TRACKID list(attributesCC20CC8F-F21A-7770-6CE3-81C9798C259A})),
+    PERF = list(attributes = c(0)),
+    MIDIOUT = list(attributes = c(-1)),
+    MAINSEND = list(attributes = c(1, 0)),
+    ITEM = list(children = list(
+      POSITION = list(attributes = c(0)),
+      SNAPOFFS = list(attributes = c(0)),
+      LENGTH = list(attributes = c(324.64)),
+      LOOP = list(attributes = c(0)),
+      ALLTAKES = list(attributes = c(0)),
+      FADEIN = list(attributes = c(1, 0.01, 0, 1, 0, 0, 0)),
+      FADEOUT = list(attributes = c(1, 0.01, 0, 1, 0, 0, 0)),
+      MUTE = list(attributes = c(0, 0)),
+      SEL = list(attributes = c(0)),
+      # IGUID {87F77514-112D-70B3-E9B3-2650F19AF60A})),
+      IID = list(attributes = c(1)),
+      NAME = list(attributes = src),
+      VOLPAN = list(attributes = c(1, 0, 1, -1)),
+      SOFFS = list(attributes = c(0)),
+      PLAYRATE = list(attributes = c(1, 1, 0, -1, 0, 0.0025)),
+      CHANMODE = list(attributes = c(0)),
+      # GUID {EF365454-A36F-8298-DFA8-AB7AD055E7B0}
+      SOURCE = list(attributes = 'MP3',
+                    children = list(File = list(attributes = src)))
+      
+    )))
+    
+  )
+}
+
+
+## Modify rpp file ----
+
+appendTrack <- function(rpp, src) {
+  if (!file.exists(src)) {
+     message("no matching audio file ", src)
+     return(rpp)
+  }
+
+  rpp$children$Track <- track(src)
+  rpp
+}
 
 appendMarkers <- function(rpp, timestamps) {
   names <- names(timestamps)
@@ -141,21 +203,99 @@ appendMarkers <- function(rpp, timestamps) {
 }
 
 
-timestamps2rpp <- function(file, rppfile) {
-  lines <- readLines(file)
-  lines <- lines[!grepl('^!!', lines)]
+# Parsing/Unparsing humdrum files ----
+
+extractFromHumdrum <- function(humfile) {
+  # This function pulls timestamps and harmonies out of a humdrum file,
+  # and returns a function that puts timestamps back IN to the same humdrum file
+  lines <- readLines(humfile)
+  local <- !grepl('^!!', lines)
   
-  lines |> strsplit(split = '\t') |> stringi::stri_list2matrix() |> t() -> mat
+  lines[local] |> strsplit(split = '\t') |> stringi::stri_list2matrix() |> t() -> mat
   
   exclusive <-  mat[1, ]
   
-  harm <- mat[ , exclusive == '**harm']
-  timestamps <- as.numeric(mat[ , exclusive == '**timestamp'])
+  harm <- mat[ , which(exclusive == '**harm')[1]]
   
-  harm <- harm[!is.na(timestamps)]
-  timestamps <- timestamps[!is.na(timestamps)]
+  timestamps <- suppressWarnings(as.numeric(mat[ , exclusive == '**timestamp']))
   
-  appendMarkers(REAPER_PROJECT, setNames(timestamps, harm)) |> write.rpp(rppfile)
+  D <- !is.na(timestamps)
+  rehum <- function(newstamps) {
+    
+    if (length(newstamps) != sum(D)) stop("The number of new time stamps is off by ", length(newstamps) - sum(D))
+    
+    mat[D, exclusive == '**timestamp'] <- newstamps
+    
+    lines[local] <- apply(mat, 1, paste, collapse = '\t')
+    
+    writeLines(lines, humfile)
+  }
+  
+  
+  mp3file <- gsub('Data', 'Audio', gsub('\\.[a-z.]*$', '.mp3', humfile))
+  rppfile <- gsub('\\..*$', '.RPP', basename(humfile))
+  
+  
+  list(HumFile = humfile, MP3File = mp3file, RPPFile = rppfile,
+       ReHum = rehum, Stamps = timestamps[D], Harm = harm[D])
+}
+
+
+
+genRPP <- function(preppedFile) {
+
+  REAPER_PROJECT |>
+    appendMarkers(setNames(preppedFile$Stamps, preppedFile$Harm)) |>
+    appendTrack(preppedFile$MP3File) |>
+    write.rpp(preppedFile$RPPFile)
+  
+
+}
+
+
+extractFromRPP <- function(rppfile) {
+  rpplines <- readLines(rppfile)
+  
+  markers <- gsub('^  *', '', rpplines[grepl('^  *MARKER', rpplines)])
+  
+  markers <- strsplit(markers, split = ' ')
+  
+  newtimestamps <- sapply(markers, '[', 3)
+  harm <- sapply(markers, '[', 4)
+  
+  
+  data.frame(Stamps = as.numeric(newtimestamps), Harm = gsub("'", '', harm))
+}
+
+
+# Full pipeline Hum -> RPP -> Hum
+
+
+editTimeStamps <- function(humfile) {
+  
+  parsedHum <- extractFromHumdrum(humfile)
+  
+  
+  genRPP(parsedHum)
+  
+  system(paste0('reaper ', parsedHum$RPPFile))
+  
+  response <- readline(paste0('When you are done, save and close the RPP file.\n', '\tIf you want to incorporate your edits, type "save" then hit enter.\n', "\tOtherwise, just press enter.\n"))
+  
+  if (response == 'save') {
+    new <- extractFromRPP(parsedHum$RPPFile)
+    
+    if (length(parsedHum$Harm) != length(new$Harm) || !all(parsedHum$Harm == new$Harm)) {
+      message("Somthing has gone wrong, the harm tokens in the saved rpp file don't match the original ones in the humdrum file.")
+    } else {
+      parsedHum$ReHum(new$Stamps)
+    }
+  }
+  
+  if (response != 'keep') {
+    rmfiles <- c(parsedHum$RPPFile, dir(pattern = parsedHum$RPPFile))
+    file.remove(rmfiles)
+  }
   
   
 }
