@@ -244,7 +244,7 @@ extractFromHumdrum <- function(humfile) {
 
 genRPP <- function(preppedFile) {
 
-  REAPER_PROJECT |>
+  rpp() |>
     appendMarkers(setNames(preppedFile$Stamps, preppedFile$Harm)) |>
     appendTrack(preppedFile$MP3File) |>
     write.rpp(preppedFile$RPPFile)
