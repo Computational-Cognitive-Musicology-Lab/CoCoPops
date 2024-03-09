@@ -47,11 +47,11 @@ rpp <- function() {
                          'PANLAW' = list(attributes=c(1)),
                          'PROJOFFS' = list(attributes=c(0, 0, 0)),
                          'MAXPROJLEN' = list(attributes=c(0, 600)),
-                         'GRID' = list(attributes=c(3199, 8, 1, 8, 1, 0, 0, 0)),
-                         'TIMEMODE' = list(attributes=c(1, 5, 3, 30, 0, 0, 0)),
+                         'GRID' = list(attributes=c(3455, 8, 1, 8, 1, 0, 0, 0)), # this controls snap to grid
+                         'TIMEMODE' = list(attributes=c(3, 5, 3, 30, 0, 0, -1)),
                          'VIDEO_CONFIG' = list(attributes=c(0, 0, 256)),
                          'PANMODE' = list(attributes=c(3)),
-                         'CURSOR' = list(attributes=c(6)),
+                         'CURSOR' = list(attributes=c(2.5)),
                          'ZOOM' = list(attributes=c(100, 0, 0)),
                          'VZOOMEX' = list(attributes=c(6, 0)),
                          'USE_REC_CFG' = list(attributes=c(0)),
@@ -60,7 +60,7 @@ rpp <- function() {
                          'LOOP' = list(attributes=c(0)),
                          'LOOPGRAN' = list(attributes=c(0, 4)),
                          'RECORD_PATH' = list(attributes = c('', '')), 
-                         'RECORD_CFG' = list(children = list('ZXZhdxAAA==' = list())),
+                         # 'RECORD_CFG' = list(children = list('ZXZhdxAAA==' = list())),
                          'APPLYFX_CFG' = list(),
                          'RENDER_FILE' = list(attributes=c("")),
                          'RENDER_PATTERN' = list(attributes=c("")),
@@ -260,11 +260,11 @@ extractFromRPP <- function(rppfile) {
   
   markers <- strsplit(markers, split = ' ')
   
-  newtimestamps <- sapply(markers, '[', 3)
+  newtimestamps <- sapply(markers, '[', 3) |> as.numeric() |> round(3)
   harm <- sapply(markers, '[', 4)
   
   
-  data.frame(Stamps = as.numeric(newtimestamps), Harm = gsub("'", '', harm))
+  data.frame(Stamps = newtimestamps, Harm = gsub("'", '', harm))
 }
 
 
@@ -293,7 +293,7 @@ editTimeStamps <- function(humfile) {
   }
   
   if (response != 'keep') {
-    rmfiles <- c(parsedHum$RPPFile, dir(pattern = parsedHum$RPPFile))
+    rmfiles <- dir(pattern = parsedHum$RPPFile)
     file.remove(rmfiles)
   }
   
