@@ -205,7 +205,7 @@ appendMarkers <- function(rpp, timestamps) {
 
 # Parsing/Unparsing humdrum files ----
 
-extractFromHumdrum <- function(humfile) {
+extractFromHumdrum <- function(humfile, fillHarm = FALSE) {
   # This function pulls timestamps and harmonies out of a humdrum file,
   # and returns a function that puts timestamps back IN to the same humdrum file
   lines <- readLines(humfile)
@@ -219,10 +219,32 @@ extractFromHumdrum <- function(humfile) {
   
   timestamps <- suppressWarnings(as.numeric(mat[ , exclusive == '**timestamp']))
   
-  D <- !is.na(timestamps)
-  rehum <- function(newstamps) {
+  if (fillHarm) {
+    D <- !grepl('^[!=*.]', harm)
+    missingStamp <- D & is.na(timestamps)
+    
+    prev <- unlist(tapply(timestamps, cumsum(!is.na(timestamps)), \(x) rep(x[1], length(x))))
+    Next <- rev(unlist(tapply(rev(timestamps), cumsum(!is.na(rev(timestamps))), \(x) rep(x[1], length(x)))))
+    
+    interpPos <- unlist(tapply(timestamps, paste0(prev, '.', Next), seq_along)) - 1
+    interpLen <- unlist(tapply(timestamps, paste0(prev, '.', Next), \(x) rep(length(x), length(x))))
+    
+    interp <- ((Next - prev) / interpLen) * interpPos
+    
+    timestamps[missingStamp] <- prev[missingStamp] + interp[missingStamp]
+    
+    
+    harm[missingStamp] <- paste0(harm[missingStamp], '_X')
+    
+  } else {
+    D <- !is.na(timestamps)
+  }
+  
+  rehum <- function(newstamps, newharm) {
     
     if (length(newstamps) != sum(D)) stop("The number of new time stamps is off by ", length(newstamps) - sum(D))
+    
+    newstamps[grepl('_X', newharm)] <- '.'
     
     mat[D, exclusive == '**timestamp'] <- newstamps
     
@@ -271,9 +293,9 @@ extractFromRPP <- function(rppfile) {
 # Full pipeline Hum -> RPP -> Hum
 
 
-editTimeStamps <- function(humfile) {
+editTimeStamps <- function(humfile, fillHarm = FALSE) {
   
-  parsedHum <- extractFromHumdrum(humfile)
+  parsedHum <- extractFromHumdrum(humfile, fillHarm = fillHarm)
   
   
   genRPP(parsedHum)
@@ -285,10 +307,11 @@ editTimeStamps <- function(humfile) {
   if (response == 'save') {
     new <- extractFromRPP(parsedHum$RPPFile)
     
-    if (length(parsedHum$Harm) != length(new$Harm) || !all(parsedHum$Harm == new$Harm)) {
-      message("Somthing has gone wrong, the harm tokens in the saved rpp file don't match the original ones in the humdrum file.")
+    if (length(parsedHum$Harm) != length(new$Harm)) {
+      message("Something has gone wrong, the harm tokens in the saved rpp file don't match the original ones in the humdrum file.")
     } else {
-      parsedHum$ReHum(new$Stamps)
+      
+      parsedHum$ReHum(new$Stamps, new$Harm)
     }
   }
   
