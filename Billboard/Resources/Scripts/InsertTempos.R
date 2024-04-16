@@ -37,7 +37,7 @@ getTempo <- function(beat, stamp, digits= 0) {
   bpm
 }
 
-getTempos <- function(beat, stamp, digits = 0) {
+getTempos <- function(beat, stamp, digits = NA) {
   # this function gets one tempo PER timestamp
   
   i <- !is.na(stamp) & !is.na(beat)
@@ -47,8 +47,10 @@ getTempos <- function(beat, stamp, digits = 0) {
   
   mps <- beat_diff / stamp_diff # measures per second
   
-  bpm <- c(round((mps * 4) * 60, digits),
-           NA) #padding
+  bpm <- c(mps * 4 * 60, NA)
+  
+  if (!is.na(digits)) bpm <- round(bpm, digits)
+  
   
   output <- rep(NA_real_, length(beat))
   
@@ -59,87 +61,125 @@ getTempos <- function(beat, stamp, digits = 0) {
   
 }
 
-time |> group_by(Filename) |> mutate(Tempo = getTempos(Beat, Stamp)) |> ungroup() -> time
 
 ### using formal segments
 
-time |> group_by(Filename) |> within(FormSegment <- cumsum(grepl('\\*>', Token)), dataTypes = 'DdI')  -> time
+uniquer <- function(x) {
+  x <- rle(x)
+  x$values <- ifelse(is.na(x$values), NA_character_, make.unique(x$values))
+  inverse.rle(x)
+}
+
+time |> group_by(Filename) |> within(FormSegment <- uniquer(FormalLabel)) |> ungroup() -> time
+
+
+
+# Getting tempos
+
+time |> group_by(Filename) |> mutate(Tempo = getTempos(Beat, Stamp, digits = 1), TempoRaw = getTempos(Beat, Stamp)) |> ungroup() -> time
+
+
+### finding problems
+
+time |> select(Tempo) |>
+  group_by(File, FormSegment) |>
+  mutate(Change = log10(Tempo / Tempo[lag = 1])) |>
+  ungroup() 
+
+time |> select(Tempo) |>
+  mutate(ChangePrev = log10(Tempo / Tempo[lag = 1]), ChangeNext = log10(Tempo/Tempo[lag = -1])) -> time
+
+
+time |> group_by(Filename ) |>
+  mutate(Progress = Stamp / max(Stamp, na.rm = TRUE)) |>
+  ungroup() -> time
+
+# time |> group_by(Filename) |>
+#   summarize(Outly = {
+#     progress <- Stamp / max(Stamp, na.rm = TRUE)
+#     outlier <- abs(Change) > .5 & progress > .1 & progress < .9
+#     if (any(outlier)) paste(Stamp[outlier], collapse = '-') else 'none'
+#     }) |>
+#   filter(Outly != 'none')
+
 
 # time |> group_by(Filename, FormSegment) |> 
   # summarise(N = length(FormSegment), NStamps = sum(!is.na(Stamp)), NBars = length(unique(Bar)), Fermata = any(grepl(';', Token))) -> sections
 
-
-time |> group_by(Filename, FormSegment) |> 
-  mutate(Accept = sum(!is.na(Stamp)) >= 2 && (length(unique(Bar)) >= 8 | (max(Stamp, na.rm = TRUE) - min(Stamp, na.rm = TRUE)) >  10)) |>
-  ungroup()|> 
-  group_by(Filename) |> 
-  within(FormSegment2 <- cumsum(changes(pmin(ifelse(FormSegment == 0, 1, FormSegment), max(FormSegment) - 1)) & Accept)) |> ungroup() -> time
-
+# 
+# time |> group_by(Filename, FormSegment) |> 
+#   mutate(Accept = sum(!is.na(Stamp)) >= 2 && (length(unique(Bar)) >= 8 | (max(Stamp, na.rm = TRUE) - min(Stamp, na.rm = TRUE)) >  10)) |>
+#   ungroup()|> 
+#   group_by(Filename) |> 
+#   within(FormSegment2 <- cumsum(changes(pmin(ifelse(FormSegment == 0, 1, FormSegment), max(FormSegment) - 1)) & Accept)) |> ungroup() -> time
+# 
 
 
 # time |> group_by(Filename) |> within(FormSegment2 <- cumsum(changes(ifelse(FormSegment == 0, 1, FormSegment)) & Accept)) -> time
 
-
-time |> group_by(Filename, FormSegment2) |> summarize(Tempo = getTempo(Beat, Stamp), N = length(Beat), NStamps = length(Stamp[!is.na(Stamp)])) -> bpms
-
-time |> group_by(Filename, FormSegment2) |> mutate(Tempo = getTempo(Beat, Stamp)) -> bpmfiles
-
-### Rolling windows
-
-tempoWindows <- function(beat, stamp, n = 5, expand = FALSE) {
-  stampi <- which(!is.na(stamp))
+findBlocks <- function(tempos, stamps, cut = 1) {
+  tempos <-as.numeric(tempos)
+  diff <- diff(tempos)
   
-  sapply(1:(length(stampi) - n), \(i) {
-    ran <- stampi[i]:stampi[i + n - 1]
-    getTempo(beat[ran], stamp[ran], digits = 10)
-    
-  }) -> bpms
-  if (expand) {
-    bpms <- rep(bpms, diff(stampi) |> head(n = 1 - n))
-    bpms <- c(bpms, rep(NA, length(beat) - length(bpms)))
-    
-    if (length(bpms) != length(beat)) browser()
-  }
-  bpms
+  blocks <- c(0, cumsum(abs(diff) > cut))
+  
+  
+  means <- tapply(tempos, blocks, mean) |> unlist() |> c()
+  lens <- tapply(tempos, blocks, length) |> unlist() |> c()
+  
+  resid <- tempos - rep(means, lens)
+  
+  sd <- sqrt(sum(resid^2))
+  
+  meanDIFF <- diff(means) / sd
+  data.table(Means = means, SD = sd, Lengths = lens, N = length(unique(blocks)), Change = c(diff(means), NA), StdChange = c(meanDIFF, NA))
+  
   
 }
 
-time |> group_by(Filename) |> with(Tempo = tempoWindows(Beat, Stamp, expand=F),drop=F) -> bpms
+time |> group_by(File) |> 
+  summarize(Blocks = findBlocks(Tempo, Stamp, cut = 1)) |>
+  with(Map(cbind, Blocks, File)) |>
+  rbindlist() -> blocks
 
-time |> group_by(Filename) |> mutate(Tempo = tempoWindows(Beat, Stamp, expand = TRUE)) -> bpmfiles
-
-# simplify bpms
-bpmfiles |> mutate(Tempo2 = {
-  form <- FormSegment2
-  ## first, split up segments that are too unstable
-  sds <- tapply(Tempo, form, \(x) diff(range(x)))
-  bad <- sds > 2
-  shift <- .5
-  while(any(bad) & shift <=.975) {
-    form <- ifelse(form %in% as.numeric(names(bad)[which(!bad)]), 
-                       tapply(Tempo, form, 
-                              FUN = \(x) {
-                                seq_along(x) == (1 + which.max(diff(x))) | seq_along(x) == 1
-                                }) |> unlist(), 
-                       changes(form))
-    form <- cumsum(form)
-    sds <- tapply(Tempo, form, \(x) diff(range(x)))
-    bad <- sds > 2
-    shift <- shift + (1 - shift) / 2
+tempoPick <- function(tempos) {
+  
+  use <- seq_along(tempos)
+  
+  mean <- mean(tempos)
+  sd <- sd(tempos)
+  
+  start <- end <- 0
+  while(abs((tempos[use[1]] - mean)) > 5) {
+    use <- use[-1]
+    start <- start + 1
     
+    if (length(use) == 10) return(data.table(Tempo = NA, Start = NA, SD = NA, Usable = 0, StartExclude = length(tempos), EndExclude = 0))
     
+    mean <- mean(tempos[use])
+    sd <- sd(tempos[use])
     
   }
   
-  bpms <- tapply(Tempo, form, mean)
   
-  # combined similar groups
+  while(abs((tempos[use[length(use)]] - mean)) > 5) {
+    use <- head(use, -1)
+    end <- end + 1
+    
+    if (length(use) == 10) return(data.table(Tempo = NA, Start = NA, SD = NA, Usable = 0, StartExclude = length(tempos), EndExclude = 0))
+    
+    mean <- mean(tempos[use])
+    sd <- sd(tempos[use])
+    
+  }
   
-  form <- cumsum(!seq_along(bpms) %in% (1 + which(abs(diff(bpms)) < 1)))[match(form, seq_along(bpms))]
-  bpms <- tapply(Tempo, form, mean)
   
-  round(bpms)[form]
-}) -> bpmfiles
+  data.table(Tempo = mean, Start = use[1], SD = sd, Usable = length(use), StartExclude = start, EndExclude = end)
+}
 
+time |> group_by(Filename) |> summarize(tempoPick(Tempo)) -> k
+cbind(rbindlist(k$`tempoPick(Tempo)`), k$Filename) -> k
+setorder(k, SD)
 
-writeHumdrum(bpmfiles |> select(Tempo2), prefix = 'bpms_')
+k[!is.na(SD) & StartExclude == 0 & EndExclude== 0,]
+
