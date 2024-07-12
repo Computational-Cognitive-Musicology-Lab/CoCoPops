@@ -4,7 +4,7 @@
 1r;	N	0	.	r
 =1	=1	=1	=1	=1
 *>A_intro	*>A_intro	*>A_intro	*>A_intro	*>A_intro
-1I	D:5	0.279	newline	r
+1I	D:(1,5)	0.279	newline	r
 =2	=2	=2	=2	=2
 1IId	E:maj/b7	2.548	.	r
 =3	=3	=3	=3	=3
@@ -14,7 +14,7 @@
 4I	D:maj	8.221	.	r
 4Vf	A:5/4	8.788	.	r
 =5	=5	=5	=5	=5
-1I	D:5	9.355	newline	r
+1I	D:(1,5)	9.355	newline	r
 =6	=6	=6	=6	=6
 1IId	E:maj/b7	11.606	.	r
 =7	=7	=7	=7	=7
@@ -25,7 +25,7 @@
 4Vf	A:5/4	17.796	.	r
 =9	=9	=9	=9	=9
 *>A_verse	*>A_verse	*>A_verse	*>A_verse	*>A_verse
-1I	D:5	18.359	newline	voice
+1I	D:(1,5)	18.359	newline	voice
 =10	=10	=10	=10	=10
 1IId	E:maj/b7	20.61	.	voice
 =11	=11	=11	=11	=11
@@ -35,7 +35,7 @@
 4I	D:maj	26.238	.	voice
 4Vf	A:5/4	26.801	.	voice
 =13	=13	=13	=13	=13
-1I	D:5	27.363	newline	voice
+1I	D:(1,5)	27.363	newline	voice
 =14	=14	=14	=14	=14
 1IId	E:maj/b7	29.614	.	voice
 =15	=15	=15	=15	=15
@@ -79,7 +79,7 @@
 4iid	E:min/b7	62.825	.	voice
 =29	=29	=29	=29	=29
 *>C_interlude	*>C_interlude	*>C_interlude	*>C_interlude	*>C_interlude
-1I	D:1	63.388	newline	synthesizer
+1I	D:(1)	63.388	newline	synthesizer
 =30	=30	=30	=30	=30
 *>A_verse	*>A_verse	*>A_verse	*>A_verse	*>A_verse
 1I	D:maj	65.641	newline	voice
@@ -115,9 +115,9 @@
 4Id	D:maj/b7	92.106	.	voice
 =42	=42	=42	=42	=42
 *>C_chorus	*>C_chorus	*>C_chorus	*>C_chorus	*>C_chorus
-1I	D:5	92.669	newline	voice
+1I	D:(1,5)	92.669	newline	voice
 =43	=43	=43	=43	=43
-1I	D:5	94.918	.	voice
+1I	D:(1,5)	94.918	.	voice
 =44	=44	=44	=44	=44
 *>D_solo	*>D_solo	*>D_solo	*>D_solo	*>D_solo
 1I	D:5(b7)	97.167	newline	guitar
@@ -211,7 +211,7 @@
 4I	D:maj	177.089	.	voice
 4iid	E:min/b7	177.652	.	voice
 =80	=80	=80	=80	=80
-1I	D:1	178.215	.	voice
+1I	D:(1)	178.215	.	voice
 1r;	N	182.718	.	r
 1r;	N	185.992	.	r
 *-	*-	*-	*-	*-

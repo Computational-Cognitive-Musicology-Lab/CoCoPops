@@ -4,9 +4,9 @@
 1r;	N	0	.	r
 =1	=1	=1	=1	=1
 *>A_intro	*>A_intro	*>A_intro	*>A_intro	*>A_intro
-1i	D:1	1.001	newline	synth
+1i	D:(1)	1.001	newline	synth
 =2	=2	=2	=2	=2
-4i	D:5	6.78	newline	synth
+4i	D:(1,5)	6.78	newline	synth
 4i	D:min(9)	8.323	.	synth
 4i7	D:min9	9.866	.	synth
 4i7c	D:min11/5	11.409	.	synth
@@ -232,12 +232,12 @@
 2-VII	C:maj	203.742	.	voice
 =88	=88	=88	=88	=88
 *>A_interlude	*>A_interlude	*>A_interlude	*>A_interlude	*>A_interlude
-1i	D:1	204.842	newline	synth
+1i	D:(1)	204.842	newline	synth
 1r;	N	210.928	.	r
 =89	=89	=89	=89	=89
-1i	D:1	217.014	newline	r
+1i	D:(1)	217.014	newline	r
 =90	=90	=90	=90	=90
-4i	D:5	222.772	newline	synth
+4i	D:(1,5)	222.772	newline	synth
 4i	D:min(9)	223.726	.	synth
 4i7	D:min9	224.681	.	synth
 4i7	D:min11	225.635	.	synth
