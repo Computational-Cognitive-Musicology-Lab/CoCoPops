@@ -18,7 +18,7 @@
 2I	F:maj	5.569	.	synthesizer
 =5	=5	=5	=5	=5
 2IVb	B-:maj/3	6.485	.	synthesizer
-4V	C:sus4(b7,9)	7.402	.	synthesizer
+4V	C:(1,4,5,b7,9)	7.402	.	synthesizer
 4V	C:maj	7.86	.	synthesizer
 =6	=6	=6	=6	=6
 2I	F:sus4	8.318	newline	synthesizer
@@ -31,7 +31,7 @@
 2I	F:maj	12.874	.	synthesizer
 =9	=9	=9	=9	=9
 2IVb	B-:maj/3	13.785	.	synthesizer
-4V	C:sus4(b7,9)	14.696	.	synthesizer
+4V	C:(1,4,5,b7,9)	14.696	.	synthesizer
 4V	C:maj	15.152	.	synthesizer
 =10	=10	=10	=10	=10
 *>B_verse	*>B_verse	*>B_verse	*>B_verse	*>B_verse
@@ -41,7 +41,7 @@
 =12	=12	=12	=12	=12
 1iii	A:min	19.28	.	voice
 =13	=13	=13	=13	=13
-1I	F:maj(9)	21.117	.	voice
+1I	F:(1,3,5,9)	21.117	.	voice
 =14	=14	=14	=14	=14
 1vi	D:min	22.953	newline	voice
 =15	=15	=15	=15	=15
@@ -80,7 +80,7 @@
 2I	F:maj	49.435	.	voice
 =29	=29	=29	=29	=29
 2IVb	B-:maj/3	50.34	.	voice
-4V	C:sus4(b7,9)	51.245	.	voice
+4V	C:(1,4,5,b7,9)	51.245	.	voice
 4V	C:maj	51.697	.	voice
 =30	=30	=30	=30	=30
 2I	F:sus4	52.15	newline	voice
@@ -93,7 +93,7 @@
 2I	F:maj	56.79	.	voice
 =33	=33	=33	=33	=33
 2IVb	B-:maj/3	57.717	.	voice
-4V	C:sus4(b7,9)	58.645	.	voice
+4V	C:(1,4,5,b7,9)	58.645	.	voice
 4V	C:maj	59.109	.	voice
 =34	=34	=34	=34	=34
 *>B_verse	*>B_verse	*>B_verse	*>B_verse	*>B_verse
@@ -142,7 +142,7 @@
 2I	F:maj	93.495	.	voice
 =53	=53	=53	=53	=53
 2IVb	B-:maj/3	94.419	.	voice
-4V	C:sus4(b7,9)	95.343	.	voice
+4V	C:(1,4,5,b7,9)	95.343	.	voice
 4V	C:maj	95.805	.	voice
 =54	=54	=54	=54	=54
 2I	F:sus4	96.267	newline	voice
@@ -155,7 +155,7 @@
 2I	F:maj	100.804	.	voice
 =57	=57	=57	=57	=57
 2IVb	B-:maj/3	101.711	.	voice
-4V	C:sus4(b7,9)	102.619	.	voice
+4V	C:(1,4,5,b7,9)	102.619	.	voice
 4V	C:maj	103.072	.	voice
 =58	=58	=58	=58	=58
 *>E_bridge	*>E_bridge	*>E_bridge	*>E_bridge	*>E_bridge
@@ -186,7 +186,7 @@
 2I	F:maj	122.793	.	voice
 =69	=69	=69	=69	=69
 2IVb	B-:maj/3	123.713	.	voice
-4V	C:sus4(b7,9)	124.632	.	voice
+4V	C:(1,4,5,b7,9)	124.632	.	voice
 4V	C:maj	125.092	.	voice
 =70	=70	=70	=70	=70
 2I	F:sus4	125.552	newline	voice
@@ -199,7 +199,7 @@
 2I	F:maj	130.118	.	voice
 =73	=73	=73	=73	=73
 2IVb	B-:maj/3	131.031	.	voice
-4V	C:sus4(b7,9)	131.944	.	voice
+4V	C:(1,4,5,b7,9)	131.944	.	voice
 4V	C:maj	132.401	.	voice
 =74	=74	=74	=74	=74
 *>B_verse	*>B_verse	*>B_verse	*>B_verse	*>B_verse
@@ -248,7 +248,7 @@
 2II	G:maj	166.754	.	voice
 =93	=93	=93	=93	=93
 2Vb	C:maj/3	167.672	.	voice
-4vi	D:sus4(b7,9)	168.591	.	voice
+4vi	D:(1,4,5,b7,9)	168.591	.	voice
 4VI	D:maj	169.05	.	voice
 =94	=94	=94	=94	=94
 2ii	G:sus4	169.509	newline	voice
@@ -261,7 +261,7 @@
 2II	G:maj	174.064	.	voice
 =97	=97	=97	=97	=97
 2Vb	C:maj/3	174.975	.	voice
-4vi	D:sus4(b7,9)	175.886	.	voice
+4vi	D:(1,4,5,b7,9)	175.886	.	voice
 4VI	D:maj	176.342	.	voice
 =98	=98	=98	=98	=98
 2ii	G:sus4	176.797	newline	voice
@@ -274,7 +274,7 @@
 2II	G:maj	181.387	.	voice
 =101	=101	=101	=101	=101
 2Vb	C:maj/3	182.305	.	voice
-4vi	D:sus4(b7,9)	183.223	.	voice
+4vi	D:(1,4,5,b7,9)	183.223	.	voice
 4VI	D:maj	183.682	.	voice
 =102	=102	=102	=102	=102
 2ii	G:sus4	184.14	newline	voice
@@ -287,7 +287,7 @@
 2II	G:maj	188.712	.	voice
 =105	=105	=105	=105	=105
 2Vb	C:maj/3	189.626	.	voice
-4vi	D:sus4(b7,9)	190.541	.	voice
+4vi	D:(1,4,5,b7,9)	190.541	.	voice
 4VI	D:maj	190.998	.	voice
 =106	=106	=106	=106	=106
 *>D_chorus	*>D_chorus	*>D_chorus	*>D_chorus	*>D_chorus
@@ -301,7 +301,7 @@
 2II	G:maj	196.053	.	fadeout
 =109	=109	=109	=109	=109
 2Vb	C:maj/3	196.973	.	fadeout
-4vi	D:sus4(b7,9)	197.893	.	fadeout
+4vi	D:(1,4,5,b7,9)	197.893	.	fadeout
 4VI	D:maj	198.352	.	fadeout
 =110	=110	=110	=110	=110
 2ii	G:sus4	198.812	newline	voice
@@ -314,7 +314,7 @@
 2II	G:maj	203.228	.	voice
 =113	=113	=113	=113	=113
 2Vb	C:maj/3	204.111	.	voice
-4vi	D:sus4(b7,9)	204.994	.	voice
+4vi	D:(1,4,5,b7,9)	204.994	.	voice
 4VI	D:maj	205.436	.	voice
 1r;	N	205.878	.	r
 1r;	N	209.345	.	r

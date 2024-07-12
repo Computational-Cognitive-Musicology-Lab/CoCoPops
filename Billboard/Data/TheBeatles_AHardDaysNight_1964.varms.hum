@@ -9,7 +9,7 @@
 =1	=1	=1	=1	=1	=1	=1	=1	=1	=1	=1	=1	=1
 *>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A	*>Letter>A
 *>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro	*>Label>Intro
-1V7;	D:sus4(b7)	2r	.	2r	.	.	0.571	newline	r	66 116 74 104	13 42 60 105	78.185
+1V7;	D:(1,4,5,b7)	2r	.	2r	.	.	0.571	newline	r	66 116 74 104	13 42 60 105	78.185
 .	.	8r	.	2r	.	.	.	.	.	0 59 59 63	64 42 60 105	70.876
 .	.	8B	It's	.	.	.	.	.	.	0 59 59 63	64 42 60 105	69.121
 .	.	8c	been	.	.	.	.	.	.	0 59 59 63	64 42 60 87	69.14
@@ -489,19 +489,19 @@
 =81	=81	=81	=81	=81	=81	=81	=81	=81	=81	=81	=81	=81
 *>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D	*>Letter>D
 *>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro	*>Label>Outro
-1v7	D:min11	4d]	_	1r	.	.	141.037	newline	guitar	112 123 95 127	127 127 117 111	77.503
+1v7	D:(1,b3,5,b7,9,11)	4d]	_	1r	.	.	141.037	newline	guitar	112 123 95 127	127 127 117 111	77.503
 .	.	4r	.	.	.	.	.	.	.	112 123 95 127	127 127 117 111	73.506
 .	.	2r	.	.	.	.	.	.	.	112 123 95 127	127 127 117 111	73.563
 =82	=82	=82	=82	=82	=82	=82	=82	=82	=82	=82	=82	=82
-1v7	D:min11	1r	.	1r	.	.	142.789	.	guitar	33 123 98 127	100 127 117 111	75.455
+1v7	D:(1,b3,5,b7,9,11)	1r	.	1r	.	.	142.789	.	guitar	33 123 98 127	100 127 117 111	75.455
 =83	=83	=83	=83	=83	=83	=83	=83	=83	=83	=83	=83	=83
-1v7	D:min11	1r	.	1r	.	.	144.541	.	guitar	26 123 103 127	66 127 114 111	72.771
+1v7	D:(1,b3,5,b7,9,11)	1r	.	1r	.	.	144.541	.	guitar	26 123 103 127	66 127 114 111	72.771
 =84	=84	=84	=84	=84	=84	=84	=84	=84	=84	=84	=84	=84
-1v7	D:min11	1r	.	1r	.	.	146.293	.	guitar	26 123 103 127	66 127 88 111	70.051
+1v7	D:(1,b3,5,b7,9,11)	1r	.	1r	.	.	146.293	.	guitar	26 123 103 127	66 127 88 111	70.051
 =85	=85	=85	=85	=85	=85	=85	=85	=85	=85	=85	=85	=85
-1v7	D:min11	1r	.	1r	.	.	148.045	.	guitar	28 123 106 127	66 127 85 111	59.548
+1v7	D:(1,b3,5,b7,9,11)	1r	.	1r	.	.	148.045	.	guitar	28 123 106 127	66 127 85 111	59.548
 =86	=86	=86	=86	=86	=86	=86	=86	=86	=86	=86	=86	=86
-1v7	D:min11	1r	.	1r	.	.	149.797	.	guitar	28 122 106 127	66 127 73 111	45.547
+1v7	D:(1,b3,5,b7,9,11)	1r	.	1r	.	.	149.797	.	guitar	28 122 106 127	66 127 73 111	45.547
 1r;	N	r;	.	r;	.	.	151.549	.	r	63 122 106 127	66 127 60 73	22.319
 1r;	N	r;	.	r;	.	.	153.469	.	r	63 122 106 127	66 127 53 72	-100
 *-	*-	*-	*-	*-	*-	*-	*-	*-	*-	*-	*-	*-

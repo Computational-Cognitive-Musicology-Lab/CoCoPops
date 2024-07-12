@@ -8,7 +8,7 @@
 =2	=2	=2	=2	=2
 1IId	E:maj/b7	2.548	.	r
 =3	=3	=3	=3	=3
-1iid	E:(b3,b7)/b7	4.817	.	r
+1iid	E:(1,b3,b7)/b7	4.817	.	r
 =4	=4	=4	=4	=4
 2IVc	G:maj/5	7.086	.	r
 4I	D:maj	8.221	.	r
@@ -18,7 +18,7 @@
 =6	=6	=6	=6	=6
 1IId	E:maj/b7	11.606	.	r
 =7	=7	=7	=7	=7
-1iid	E:(b3,b7)/b7	13.857	.	r
+1iid	E:(1,b3,b7)/b7	13.857	.	r
 =8	=8	=8	=8	=8
 2IVc	G:maj/5	16.108	.	r
 4I	D:maj	17.234	.	r
@@ -29,7 +29,7 @@
 =10	=10	=10	=10	=10
 1IId	E:maj/b7	20.61	.	voice
 =11	=11	=11	=11	=11
-1iid	E:(b3,b7)/b7	22.861	.	voice
+1iid	E:(1,b3,b7)/b7	22.861	.	voice
 =12	=12	=12	=12	=12
 2IVc	G:maj/5	25.112	.	voice
 4I	D:maj	26.238	.	voice
@@ -39,7 +39,7 @@
 =14	=14	=14	=14	=14
 1IId	E:maj/b7	29.614	.	voice
 =15	=15	=15	=15	=15
-1iid	E:(b3,b7)/b7	31.865	.	voice
+1iid	E:(1,b3,b7)/b7	31.865	.	voice
 =16	=16	=16	=16	=16
 2IVc	G:maj/5	34.116	.	voice
 4I	D:maj	35.242	.	voice
@@ -62,7 +62,7 @@
 =22	=22	=22	=22	=22
 1IId	E:maj/b7	47.631	.	voice
 =23	=23	=23	=23	=23
-1iid	E:(b3,b7)/b7	49.882	.	voice
+1iid	E:(1,b3,b7)/b7	49.882	.	voice
 =24	=24	=24	=24	=24
 2IVc	G:maj/5	52.133	.	voice
 4I	D:maj	53.258	.	voice
@@ -72,7 +72,7 @@
 =26	=26	=26	=26	=26
 1IId	E:maj/b7	56.635	.	voice
 =27	=27	=27	=27	=27
-1iid	E:(b3,b7)/b7	58.886	.	voice
+1iid	E:(1,b3,b7)/b7	58.886	.	voice
 =28	=28	=28	=28	=28
 2IVc	G:maj/5	61.137	.	voice
 4I	D:maj	62.262	.	voice
@@ -86,7 +86,7 @@
 =31	=31	=31	=31	=31
 1IId	E:maj/b7	67.89	.	voice
 =32	=32	=32	=32	=32
-1iid	E:(b3,b7)/b7	70.139	.	voice
+1iid	E:(1,b3,b7)/b7	70.139	.	voice
 =33	=33	=33	=33	=33
 2IVc	G:maj/5	72.388	.	voice
 4I	D:maj	73.512	.	voice
@@ -96,7 +96,7 @@
 =35	=35	=35	=35	=35
 1IId	E:maj/b7	76.891	.	voice
 =36	=36	=36	=36	=36
-1iid	E:(b3,b7)/b7	79.145	.	voice
+1iid	E:(1,b3,b7)/b7	79.145	.	voice
 =37	=37	=37	=37	=37
 2IVc	G:maj/5	81.399	.	voice
 4I	D:maj	82.526	.	voice
@@ -120,21 +120,21 @@
 1I	D:(1,5)	94.918	.	voice
 =44	=44	=44	=44	=44
 *>D_solo	*>D_solo	*>D_solo	*>D_solo	*>D_solo
-1I	D:5(b7)	97.167	newline	guitar
+1I	D:(1,5,b7)	97.167	newline	guitar
 =45	=45	=45	=45	=45
-1I	D:5(b7)	99.416	.	guitar
+1I	D:(1,5,b7)	99.416	.	guitar
 =46	=46	=46	=46	=46
-1I	D:5(b7)	101.665	.	guitar
+1I	D:(1,5,b7)	101.665	.	guitar
 =47	=47	=47	=47	=47
-1I	D:5(b7)	103.914	.	guitar
+1I	D:(1,5,b7)	103.914	.	guitar
 =48	=48	=48	=48	=48
-1I	D:5(b7)	106.163	newline	guitar
+1I	D:(1,5,b7)	106.163	newline	guitar
 =49	=49	=49	=49	=49
-1I	D:5(b7)	108.412	.	guitar
+1I	D:(1,5,b7)	108.412	.	guitar
 =50	=50	=50	=50	=50
-1I	D:5(b7)	110.661	.	guitar
+1I	D:(1,5,b7)	110.661	.	guitar
 =51	=51	=51	=51	=51
-1I	D:5(b7)	112.91	.	guitar
+1I	D:(1,5,b7)	112.91	.	guitar
 =52	=52	=52	=52	=52
 *>B_prechorus	*>B_prechorus	*>B_prechorus	*>B_prechorus	*>B_prechorus
 1IV	G:maj	115.159	newline	guitar
@@ -153,7 +153,7 @@
 =57	=57	=57	=57	=57
 1IId	E:maj/b7	126.43	.	guitar
 =58	=58	=58	=58	=58
-1iid	E:(b3,b7)/b7	128.679	.	guitar
+1iid	E:(1,b3,b7)/b7	128.679	.	guitar
 =59	=59	=59	=59	=59
 2IVc	G:maj/5	130.927	.	guitar
 4I	D:maj	132.051	.	guitar
@@ -163,7 +163,7 @@
 =61	=61	=61	=61	=61
 1IId	E:maj/b7	135.427	.	guitar
 =62	=62	=62	=62	=62
-1iid	E:(b3,b7)/b7	137.678	.	guitar
+1iid	E:(1,b3,b7)/b7	137.678	.	guitar
 =63	=63	=63	=63	=63
 2IVc	G:maj/5	139.929	.	guitar
 4I	D:maj	141.054	.	guitar
@@ -174,7 +174,7 @@
 =65	=65	=65	=65	=65
 1IId	E:maj/b7	144.434	.	guitar
 =66	=66	=66	=66	=66
-1iid	E:(b3,b7)/b7	146.688	.	guitar
+1iid	E:(1,b3,b7)/b7	146.688	.	guitar
 =67	=67	=67	=67	=67
 2IVc	G:maj/5	148.942	.	guitar
 4I	D:maj	150.069	.	guitar
@@ -184,7 +184,7 @@
 =69	=69	=69	=69	=69
 1IId	E:maj/b7	153.446	.	guitar
 =70	=70	=70	=70	=70
-1iid	E:(b3,b7)/b7	155.696	.	guitar
+1iid	E:(1,b3,b7)/b7	155.696	.	guitar
 =71	=71	=71	=71	=71
 2IVc	G:maj/5	157.946	.	guitar
 4I	D:maj	159.071	.	guitar
@@ -195,7 +195,7 @@
 =73	=73	=73	=73	=73
 1IId	E:maj/b7	162.449	.	guitar
 =74	=74	=74	=74	=74
-1iid	E:(b3,b7)/b7	164.702	.	guitar
+1iid	E:(1,b3,b7)/b7	164.702	.	guitar
 =75	=75	=75	=75	=75
 2IVc	G:maj/5	166.955	.	guitar
 4I	D:maj	168.082	.	guitar
@@ -205,7 +205,7 @@
 =77	=77	=77	=77	=77
 1IId	E:maj/b7	171.46	.	voice
 =78	=78	=78	=78	=78
-1iid	E:(b3,b7)/b7	173.712	.	voice
+1iid	E:(1,b3,b7)/b7	173.712	.	voice
 =79	=79	=79	=79	=79
 2IVc	G:maj/5	175.963	.	voice
 4I	D:maj	177.089	.	voice
